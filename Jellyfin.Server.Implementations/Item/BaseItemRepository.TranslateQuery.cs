@@ -1172,8 +1172,9 @@ public sealed partial class BaseItemRepository
                 // People don't carry the tags of the media they appear in and would never match
                 || e.Type == personTypeName
 
-                // A playlist should be accessible to its owner regardless of allowed tags
-                || (isPlaylistOnlyQuery && e.Data!.Contains($"OwnerUserId\":\"{filter.User!.Id:N}\"")));
+                // A playlist should be accessible to its owner, or to everyone if it is public, regardless of allowed tags
+                || (isPlaylistOnlyQuery && e.Data!.Contains($"OwnerUserId\":\"{filter.User!.Id:N}\""))
+                || (isPlaylistOnlyQuery && e.Data!.Contains("\"OpenAccess\":true")));
         }
 
         if (filter.SeriesStatuses.Length > 0)
