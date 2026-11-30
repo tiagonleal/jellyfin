@@ -68,6 +68,15 @@ namespace Jellyfin.Naming.Tests.TV
         }
 
         [Fact]
+        public void EpisodePathParserTest_NumbersInSeriesFolderName()
+        {
+            EpisodePathParser p = new EpisodePathParser(_namingOptions);
+            var res = p.Parse("/media/UCwD6cBY-5-83mnhYyzwEloQ/aXZF1RrY9U8.mp4", false);
+
+            Assert.False(res.Success);
+        }
+
+        [Fact]
         public void EpisodeResolverTest_WrongExtension()
         {
             var res = new EpisodeResolver(_namingOptions).Resolve("test.mp3", false);
