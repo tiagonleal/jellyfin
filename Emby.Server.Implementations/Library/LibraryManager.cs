@@ -3492,7 +3492,9 @@ namespace Emby.Server.Implementations.Library
                         AddCandidate(file, extraType.Value, extraRule, subFolderIsMixedFolder);
                     }
                 }
-                else if (!current.IsDirectory && _extraResolver.TryGetExtraTypeForOwner(current.FullName, ownerVideoInfo, out var extraType, out var extraRule))
+                else if (!current.IsDirectory
+                    && !string.Equals(current.FullName, owner.Path, StringComparison.Ordinal)
+                    && _extraResolver.TryGetExtraTypeForOwner(current.FullName, ownerVideoInfo, out var extraType, out var extraRule))
                 {
                     AddCandidate(current, extraType.Value, extraRule, false);
                 }
